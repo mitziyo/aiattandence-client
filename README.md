@@ -136,7 +136,7 @@ npm run test:e2e
 
 ## Apollo backend integration
 
-The sibling `aiattandence-server` supplies a durable PostgreSQL-backed demo. This local checkout is configured with `ATTENDANCE_ADAPTER=http`, `ATTENDANCE_UPSTREAM_URL=http://localhost:4000/api/v1/`, and `NEXT_PUBLIC_ATTENDANCE_TRANSPORT=apollo` in `.env.local`. Restart/rebuild the client after changing transport. The standalone fixture walkthrough above applies only when explicitly selecting `NEXT_PUBLIC_ATTENDANCE_TRANSPORT=rest` and `ATTENDANCE_ADAPTER=fixture`.
+The sibling `aiattandence-server` supplies a durable PostgreSQL-backed demo. For a new checkout, copy `.env.example` to `.env.local`. It selects `ATTENDANCE_ADAPTER=http`, `ATTENDANCE_UPSTREAM_URL=http://localhost:4000/api/v1/`, and `NEXT_PUBLIC_ATTENDANCE_TRANSPORT=apollo`. Start PostgreSQL and the backend first, then open the frontend at `http://localhost:3000` so its origin matches the backend configuration. Use Node.js 24. For local production verification, run `npm run build` followed by `npm start`. The standalone launcher reads `.env.local` and accepts environment overrides. Rebuild the client after changing transport. The standalone fixture walkthrough above applies only when explicitly selecting `NEXT_PUBLIC_ATTENDANCE_TRANSPORT=rest` and `ATTENDANCE_ADAPTER=fixture`.
 
 Apollo operations go through `/api/v1/graphql`; media and CSV use the same-origin REST proxy. The backend fixture has **5 students and a 12-second MP4**: review at 2 seconds, cutoff at 4 seconds, late match at 6 seconds. Confirm STU004/LATE at 2.5 seconds, seek to 9 seconds, and finalize for 2 present, 2 late, 1 absent (80%). Backend ownership, errors and final snapshots remain authoritative. Pending students are the eligible review choices.
 
