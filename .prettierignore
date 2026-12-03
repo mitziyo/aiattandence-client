@@ -1,0 +1,11 @@
+node_modules
+.next
+.next-*
+.npm-cache
+public/demo-classroom.webm
+public/classroom-poster.svg
+package-lock.json
+test-results
+playwright-report
+artifacts
+AGENTS.md
