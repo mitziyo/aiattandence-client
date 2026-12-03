@@ -3,7 +3,8 @@ export const dynamic = 'force-dynamic';
 
 export async function POST(request: Request) {
   const origin = request.headers.get('origin');
-  if ((origin && new URL(origin).host !== request.headers.get('host')) || request.headers.get('sec-fetch-site') === 'cross-site') {
+  const parsedOrigin = origin ? URL.parse(origin) : null;
+  if ((origin && (!parsedOrigin || parsedOrigin.host !== request.headers.get('host'))) || request.headers.get('sec-fetch-site') === 'cross-site') {
     return Response.json({ error: { code: 'ORIGIN_REJECTED', message: 'Cross-origin write rejected' } }, { status: 403 });
   }
   if (process.env.ATTENDANCE_ADAPTER !== 'http' || !process.env.ATTENDANCE_UPSTREAM_URL) {
