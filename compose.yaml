@@ -1,0 +1,12 @@
+services:
+  attendance:
+    build: .
+    ports:
+      - '3000:3000'
+    environment:
+      ATTENDANCE_ADAPTER: ${ATTENDANCE_ADAPTER:-fixture}
+      ATTENDANCE_UPSTREAM_URL: ${ATTENDANCE_UPSTREAM_URL:-}
+      ATTENDANCE_MEDIA_ORIGIN: ${ATTENDANCE_MEDIA_ORIGIN:-}
+      MEDIA_PROXY_SECRET: ${MEDIA_PROXY_SECRET:-}
+      DEMO_VIDEO_URL: ${DEMO_VIDEO_URL:-/demo-classroom.webm}
+    restart: unless-stopped

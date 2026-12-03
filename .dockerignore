@@ -1,0 +1,9 @@
+node_modules
+.next
+.next-*
+.git
+.env*
+.npm-cache
+artifacts
+test-results
+playwright-report
